@@ -39,7 +39,6 @@ if (menuButton && nav) {
 
 // ==========================================
 // 2. COMMENTS FORM
-// Handles the visitor's comment submission.
 // ==========================================
 
 
