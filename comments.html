@@ -14,152 +14,305 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
 
+  <style>
+    /* =====================================
+       CONTACT INFORMATION
+    ====================================== */
+
+    .contact-details {
+      margin-top: 65px;
+      padding: 35px;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .contact-details h2 {
+      font-size: clamp(30px, 5vw, 48px);
+      letter-spacing: -2px;
+      margin: 0 0 12px;
+    }
+
+    .contact-details > p {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border: 1px solid rgba(245, 239, 201, .35);
+      transition: .2s ease;
+      min-width: 0;
+    }
+
+    .contact-link:hover {
+      background: var(--cream);
+      color: var(--ink);
+      transform: translateY(-4px);
+    }
+
+    .contact-link small {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .contact-link strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link span {
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 760px) {
+      .contact-links {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-details {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header class="site-header">
+  <!-- HEADER -->
+  <header class="site-header">
 
-  <a class="wordmark" href="index.html">Brenden's work<span>®</span></a>
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
 
-  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
 
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="biodata.html">Biodata</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a href="video.html">Video</a>
-    <a class="active" href="comments.html">Comments</a>
-  </nav>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="video.html">Video</a>
+      <a class="active" href="comments.html">Comments</a>
+    </nav>
 
-</header>
-
-
-<main class="inner-page">
-
-  <!-- PAGE HEADING -->
-  <div class="page-heading">
-
-    <p class="eyebrow">05 / SAY HELLO</p>
-
-    <h1>
-      YOUR<br>
-      <span>COMMENTS.</span>
-    </h1>
-
-    <p class="heading-aside">
-      Feedback, ideas<br>
-      or just a hello.
-    </p>
-
-  </div>
+  </header>
 
 
-  <!-- =====================================
-       CONTACT SECTION
-  ====================================== -->
+  <main class="inner-page">
 
-  <section class="contact-layout">
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
 
-    <!-- LEFT SIDE: INTRODUCTION -->
-    <div class="contact-copy">
+      <p class="eyebrow">05 / SAY HELLO</p>
 
-      <p class="eyebrow">OPEN FOR CONVERSATION</p>
+      <h1>
+        YOUR<br>
+        <span>COMMENTS.</span>
+      </h1>
 
-      <h2>
-        GOOD IDEAS<br>
-        START HERE.
-      </h2>
-
-      <p>
-        Thank you for visiting my portfolio. Use the form to share feedback, ask a question or leave a message.
+      <p class="heading-aside">
+        Feedback, ideas<br>
+        or just a hello.
       </p>
-
-      <!-- Decorative thank-you graphic -->
-      <div class="contact-stamp">
-        THANK<br>
-        YOU!
-        <span>✳</span>
-      </div>
 
     </div>
 
 
-    <form id="comment-form" class="comment-form">
+    <!-- =====================================
+         CONTACT SECTION
+    ====================================== -->
 
-      <!-- NAME INPUT -->
-      <label for="name">YOUR NAME</label>
+    <section class="contact-layout">
 
-      <input
-        id="name"
-        name="name"
-        type="text"
-        placeholder="Enter your name"
-        required
-      >
+      <!-- LEFT SIDE: INTRODUCTION -->
+      <div class="contact-copy">
 
+        <p class="eyebrow">OPEN FOR CONVERSATION</p>
 
-      <!-- EMAIL INPUT -->
-      <label for="email">EMAIL ADDRESS</label>
+        <h2>
+          GOOD IDEAS<br>
+          START HERE.
+        </h2>
 
-      <input
-        id="email"
-        name="email"
-        type="email"
-        placeholder="you@example.com"
-        required
-      >
+        <p>
+          Thank you for visiting my portfolio. Use the form to share feedback, ask a question or leave a message.
+        </p>
 
+        <!-- Decorative thank-you graphic -->
+        <div class="contact-stamp">
+          THANK<br>
+          YOU!
+          <span>✳</span>
+        </div>
 
-      <!-- TOPIC DROPDOWN -->
-      <label for="topic">MESSAGE TOPIC</label>
-
-      <select id="topic" name="topic">
-
-        <!-- Add or remove options here -->
-        <option>General feedback</option>
-        <option>Project enquiry</option>
-        <option>Collaboration</option>
-        <option>Other</option>
-
-      </select>
+      </div>
 
 
-      <!-- MESSAGE TEXT AREA -->
-      <label for="message">YOUR MESSAGE</label>
+      <!-- =================================
+           COMMENT FORM
+      ================================== -->
 
-      <textarea
-        id="message"
-        name="message"
-        rows="5"
-        placeholder="Write your comments here..."
-        required
-      ></textarea>
+      <form id="comment-form" class="comment-form">
 
+        <!-- NAME INPUT -->
+        <label for="name">YOUR NAME</label>
 
-      <!-- FORM SUBMIT BUTTON -->
-      <button class="button button-dark" type="submit">
-        Send comment ↗
-      </button>
-
-    </form>
-
-  </section>
-
-</main>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="Enter your name"
+          required
+        >
 
 
-<!-- FOOTER -->
-<footer>
+        <!-- EMAIL INPUT -->
+        <label for="email">EMAIL ADDRESS</label>
 
-  <a class="wordmark" href="index.html">Brenden's work<span>®</span></a>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          required
+        >
 
-  <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
 
-  <a href="index.html">BACK TO HOME</a>
+        <!-- TOPIC DROPDOWN -->
+        <label for="topic">MESSAGE TOPIC</label>
 
-</footer>
+        <select id="topic" name="topic">
+          <option>General feedback</option>
+          <option>Project enquiry</option>
+          <option>Collaboration</option>
+          <option>Other</option>
+        </select>
+
+
+        <!-- MESSAGE TEXT AREA -->
+        <label for="message">YOUR MESSAGE</label>
+
+        <textarea
+          id="message"
+          name="message"
+          rows="5"
+          placeholder="Write your comments here..."
+          required
+        ></textarea>
+
+
+        <!-- FORM SUBMIT BUTTON -->
+        <button class="button button-dark" type="submit">
+          Send comment ↗
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- =====================================
+         MY CONTACT INFORMATION
+    ====================================== -->
+
+    <section class="contact-details">
+
+      <p class="eyebrow">LET'S CONNECT</p>
+
+      <h2>CONTACT ME.</h2>
+
+      <p>
+        Have a question, project enquiry or collaboration idea?
+        Feel free to reach me through the following platforms.
+      </p>
+
+      <div class="contact-links">
+
+        <!-- PHONE NUMBER -->
+        <a
+          class="contact-link"
+          href="tel:+601154169003"
+          aria-label="Call Brenden"
+        >
+
+          <small>01 / PHONE</small>
+
+          <strong>+60 11-5416 9003</strong>
+
+          <span>CALL ME ↗</span>
+
+        </a>
+
+
+        <!-- EMAIL ADDRESS -->
+        <a
+          class="contact-link"
+          href="mailto:brendenpaulrobert@gmail.com"
+          aria-label="Email Brenden"
+        >
+
+          <small>02 / EMAIL</small>
+
+          <strong>brendenpaulrobert@gmail.com</strong>
+
+          <span>SEND EMAIL ↗</span>
+
+        </a>
+
+
+        <!-- INSTAGRAM -->
+        <a
+          class="contact-link"
+          href="https://www.instagram.com/brendenpaul/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit Brenden's Instagram profile"
+        >
+
+          <small>03 / INSTAGRAM</small>
+
+          <strong>@brendenpaul</strong>
+
+          <span>FOLLOW ME ↗</span>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
+
+    <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
+
+    <a href="index.html">BACK TO HOME</a>
+
+  </footer>
 
 </body>
 </html>
