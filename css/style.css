@@ -1000,14 +1000,11 @@ td:first-child {
 ========================================== */
 
 
-/* Two-column project layout */
+/* Three project cards arranged vertically */
 .project-grid {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  gap: 24px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
 }
 
 
@@ -1016,9 +1013,12 @@ td:first-child {
 
   display: grid;
 
+  /* Image occupies the left side; project details occupy the right */
   grid-template-columns: .9fr 1.1fr;
 
   min-height: 270px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 
@@ -1179,6 +1179,38 @@ td:first-child {
   margin-top: 35px;
 
   line-height: 1.6;
+}
+
+
+/* ==========================================
+   PORTFOLIO PROJECT IMAGES
+========================================== */
+
+/* Image container fills the left side of the project card */
+.project-image {
+  width: 100%;
+  min-width: 0;
+  min-height: 270px;
+  height: 100%;
+  overflow: hidden;
+  background: #e8e8e8;
+  position: relative;
+}
+
+/* Actual project screenshot */
+.project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 270px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+/* Image hover effect */
+.project-card:hover .project-image img {
+  transform: scale(1.05);
 }
 
 
@@ -1474,16 +1506,6 @@ td:first-child {
 }
 
 
-/* Moves text from right to left */
-@keyframes marquee {
-
-  to {
-    transform: translateX(-50%);
-  }
-
-}
-
-
 /* ==========================================
    18. TABLET AND MOBILE RESPONSIVENESS
    Applies when screen width is 760px or less.
@@ -1657,6 +1679,11 @@ td:first-child {
     min-height: 240px;
   }
 
+  /* Keep project screenshots tall enough on tablet-sized screens */
+  .project-image,
+  .project-image img {
+    min-height: 240px;
+  }
 
   /* Stack video information vertically */
   .video-caption,
@@ -1706,18 +1733,27 @@ td:first-child {
 @media (max-width: 420px) {
 
 
-  /* Stack project graphics above descriptions */
+  /* Stack project screenshots above descriptions */
   .project-card {
-
     grid-template-columns: 1fr;
   }
 
+  /* Use a wide screenshot on small mobile screens */
+  .project-image {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
 
-  /* Reduce project graphic height */
+  .project-image img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  /* Keep old decorative graphics responsive if used elsewhere */
   .project-graphic {
     min-height: 190px;
   }
-
 
   /* Smaller project graphic text */
   .project-graphic > span {
