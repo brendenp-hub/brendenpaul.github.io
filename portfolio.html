@@ -3,24 +3,19 @@
 <html lang="en">
 
 <head>
-
-  <!-- Basic webpage settings -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Portfolio — Brenden Paul</title>
 
-  <!-- Existing external CSS and JavaScript -->
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
 
-  <!-- =====================================
-       PROJECT GALLERY AND LIGHTBOX STYLES
-  ====================================== -->
-
   <style>
+    /* =====================================
+       PROJECT GALLERY STYLES
+    ====================================== */
 
-    /* Gallery image container */
     .project-gallery {
       width: 100%;
       min-width: 0;
@@ -30,7 +25,6 @@
       background: #e8e8e8;
     }
 
-    /* Main image button */
     .gallery-item {
       display: block;
       width: 100%;
@@ -42,29 +36,23 @@
       overflow: hidden;
     }
 
-    /* Display the complete project image without cropping */
-.gallery-item img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 10px;
-    object-fit: contain;
-    object-position: center;
-    background: black;
-    transition: transform .35s ease;
-}
-
-/* Subtle hover effect */
-.gallery-item:hover img {
-    transform: scale(1.00);
-}
-
-    /* Image hover effect */
-    .gallery-item:hover img {
-      transform: scale(1.04);
+    /* Show the complete image without cropping */
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      object-fit: contain;
+      object-position: center;
+      background: black;
+      transition: transform .35s ease;
     }
 
-    /* Gallery navigation buttons */
+    .gallery-item:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Gallery navigation */
     .gallery-controls {
       display: flex;
       align-items: center;
@@ -73,7 +61,6 @@
       margin-top: 12px;
     }
 
-    /* Previous and next buttons */
     .gallery-prev,
     .gallery-next {
       border: 1px solid currentColor;
@@ -86,28 +73,24 @@
       transition: .2s ease;
     }
 
-    /* Button hover effect */
     .gallery-prev:hover,
     .gallery-next:hover {
       background: var(--ink);
       color: var(--cream);
     }
 
-    /* Disabled button */
     .gallery-prev:disabled,
     .gallery-next:disabled {
       opacity: .3;
       cursor: not-allowed;
     }
 
-    /* Image counter */
     .gallery-counter {
       font-size: 10px;
       font-weight: 900;
       letter-spacing: 1px;
     }
 
-    /* Gallery instruction */
     .gallery-hint {
       font-size: 9px;
       font-weight: 900;
@@ -131,12 +114,10 @@
       background: rgba(0, 0, 0, .94);
     }
 
-    /* Show lightbox */
     .lightbox.active {
       display: flex;
     }
 
-    /* Lightbox content */
     .lightbox-content {
       position: relative;
       max-width: 1100px;
@@ -147,7 +128,6 @@
       justify-content: center;
     }
 
-    /* Full-size image */
     .lightbox-image {
       display: block;
       max-width: 100%;
@@ -155,7 +135,6 @@
       object-fit: contain;
     }
 
-    /* Close button */
     .lightbox-close {
       position: absolute;
       top: -45px;
@@ -167,7 +146,6 @@
       cursor: pointer;
     }
 
-    /* Lightbox previous and next buttons */
     .lightbox-prev,
     .lightbox-next {
       position: fixed;
@@ -190,7 +168,6 @@
       right: 20px;
     }
 
-    /* Lightbox counter */
     .lightbox-counter {
       position: absolute;
       bottom: -35px;
@@ -204,7 +181,6 @@
 
     /* Responsive settings */
     @media (max-width: 420px) {
-
       .project-gallery {
         height: 220px;
       }
@@ -227,704 +203,691 @@
         height: 45px;
         font-size: 23px;
       }
-
     }
-
   </style>
 
 </head>
 
-
 <body>
 
+  <!-- =====================================
+       HEADER AND NAVIGATION
+  ====================================== -->
 
-<!-- =====================================
-     HEADER AND NAVIGATION
-====================================== -->
+  <header class="site-header">
 
-<header class="site-header">
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
 
-  <a class="wordmark" href="index.html">
-    Brenden's work<span>®</span>
-  </a>
+    <button class="menu-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
 
-  <button class="menu-toggle" aria-label="Toggle navigation">
-    ☰
-  </button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+      <a href="video.html">Video</a>
+      <a href="comments.html">Comments</a>
+    </nav>
 
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="biodata.html">Biodata</a>
-    <a class="active" href="portfolio.html">Portfolio</a>
-    <a href="video.html">Video</a>
-    <a href="comments.html">Comments</a>
-  </nav>
-
-</header>
-
-
-<!-- =====================================
-     MAIN PORTFOLIO CONTENT
-====================================== -->
-
-<main class="inner-page">
+  </header>
 
 
-  <!-- PAGE HEADING -->
+  <!-- =====================================
+       MAIN PORTFOLIO CONTENT
+  ====================================== -->
 
-  <div class="page-heading">
+  <main class="inner-page">
 
-    <p class="eyebrow">03 / SELECTED WORKS</p>
+    <!-- PAGE HEADING -->
 
-    <h1>
-      EXPLORE<br>
-      <span>MY WORKS.</span>
-    </h1>
+    <div class="page-heading">
 
-    <p class="heading-aside">
-      Projects, experiments<br>
-      and creative practice.
+      <p class="eyebrow">03 / SELECTED WORKS</p>
+
+      <h1>
+        EXPLORE<br>
+        <span>MY WORKS.</span>
+      </h1>
+
+      <p class="heading-aside">
+        Projects, experiments<br>
+        and creative practice.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         PROJECT GRID
+    ====================================== -->
+
+    <section class="project-grid">
+
+
+      <!-- =================================
+           PROJECT 1: T-SHIRT DESIGN
+           2 IMAGES
+      ================================== -->
+
+      <article class="project-card project-red">
+
+        <div class="project-gallery">
+
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery="tshirt"
+            aria-label="View T-shirt design in full size"
+          >
+
+            <img
+              src="assets/portfolio/tshirt-design.jpg"
+              alt="First T-shirt design"
+              loading="lazy"
+            >
+
+          </button>
+
+        </div>
+
+        <div class="project-info">
+
+          <small>01 / SYSTEM DESIGN</small>
+
+          <h2>T-shirt Design</h2>
+
+          <p>
+            Creating creative and attractive T-shirt designs for commercial distribution among university students.
+          </p>
+
+          <span class="project-type">
+            CANVA · ADOBE PHOTOSHOP
+          </span>
+
+          <p class="gallery-hint">
+            CLICK IMAGE TO VIEW FULL SIZE
+          </p>
+
+          <div class="gallery-controls">
+
+            <button
+              class="gallery-prev"
+              type="button"
+              data-gallery-control="tshirt"
+              data-direction="-1"
+            >
+              ← PREVIOUS
+            </button>
+
+            <span class="gallery-counter" id="counter-tshirt">
+              1 / 2
+            </span>
+
+            <button
+              class="gallery-next"
+              type="button"
+              data-gallery-control="tshirt"
+              data-direction="1"
+            >
+              NEXT →
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =================================
+           PROJECT 2: 3D MODELLING
+           4 IMAGES
+      ================================== -->
+
+      <article class="project-card project-blue">
+
+        <div class="project-gallery">
+
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery="models"
+            aria-label="View 3D model in full size"
+          >
+
+            <img
+              src="assets/portfolio/blender-model.png"
+              alt="First Blender 3D model"
+              loading="lazy"
+            >
+
+          </button>
+
+        </div>
+
+        <div class="project-info">
+
+          <small>02 / 3D MODELLING</small>
+
+          <h2>3D Model Design</h2>
+
+          <p>
+            Exploring simplified geometry, modelling techniques, lighting and composition through Blender for multimedia and game-related projects.
+          </p>
+
+          <span class="project-type">
+            BLENDER
+          </span>
+
+          <p class="gallery-hint">
+            CLICK IMAGE TO VIEW FULL SIZE
+          </p>
+
+          <div class="gallery-controls">
+
+            <button
+              class="gallery-prev"
+              type="button"
+              data-gallery-control="models"
+              data-direction="-1"
+            >
+              ← PREVIOUS
+            </button>
+
+            <span class="gallery-counter" id="counter-models">
+              1 / 4
+            </span>
+
+            <button
+              class="gallery-next"
+              type="button"
+              data-gallery-control="models"
+              data-direction="1"
+            >
+              NEXT →
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+      <!-- =================================
+           PROJECT 3: POSTER DESIGN
+           3 IMAGES
+      ================================== -->
+
+      <article class="project-card project-green">
+
+        <div class="project-gallery">
+
+          <button
+            class="gallery-item"
+            type="button"
+            data-gallery="posters"
+            aria-label="View poster in full size"
+          >
+
+            <img
+              src="assets/portfolio/poster-design.jpg"
+              alt="First poster design"
+              loading="lazy"
+            >
+
+          </button>
+
+        </div>
+
+        <div class="project-info">
+
+          <small>03 / GRAPHIC DESIGN</small>
+
+          <h2>Poster Design</h2>
+
+          <p>
+            Combining multimedia knowledge and creative skills to develop engaging and visually appealing poster designs.
+          </p>
+
+          <span class="project-type">
+            CANVA
+          </span>
+
+          <p class="gallery-hint">
+            CLICK IMAGE TO VIEW FULL SIZE
+          </p>
+
+          <div class="gallery-controls">
+
+            <button
+              class="gallery-prev"
+              type="button"
+              data-gallery-control="posters"
+              data-direction="-1"
+            >
+              ← PREVIOUS
+            </button>
+
+            <span class="gallery-counter" id="counter-posters">
+              1 / 3
+            </span>
+
+            <button
+              class="gallery-next"
+              type="button"
+              data-gallery-control="posters"
+              data-direction="1"
+            >
+              NEXT →
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+    </section>
+
+
+    <!-- =====================================
+         PORTFOLIO NOTE
+    ====================================== -->
+
+    <p class="portfolio-note">
+      SELECTED WORKS SHOWCASE MY CREATIVE AND TECHNICAL EXPERIENCE IN MULTIMEDIA DESIGN AND DEVELOPMENT.
     </p>
 
-  </div>
+  </main>
 
 
   <!-- =====================================
-       PROJECT GRID
+       IMAGE LIGHTBOX
   ====================================== -->
 
-  <section class="project-grid">
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Full-size project image viewer"
+    aria-hidden="true"
+  >
 
+    <div class="lightbox-content">
 
-    <!-- =================================
-         PROJECT 1: T-SHIRT DESIGN
-         2 IMAGES
-    ================================== -->
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="Close image viewer"
+      >
+        &times;
+      </button>
 
-    <article class="project-card project-red">
+      <button
+        class="lightbox-prev"
+        id="lightboxPrev"
+        type="button"
+        aria-label="Previous image"
+      >
+        &#10094;
+      </button>
 
-      <div class="project-gallery">
+      <img
+        class="lightbox-image"
+        id="lightboxImage"
+        src=""
+        alt="Full-size project image"
+      >
 
-        <!-- Click image to view full size -->
-        <button
-          class="gallery-item"
-          type="button"
-          data-gallery="tshirt"
-          aria-label="View T-shirt design in full size"
-        >
+      <button
+        class="lightbox-next"
+        id="lightboxNext"
+        type="button"
+        aria-label="Next image"
+      >
+        &#10095;
+      </button>
 
-          <img
-            src="assets/portfolio/tshirt-design.jpg"
-            alt="First T-shirt design"
-            loading="lazy"
-          >
-
-        </button>
-
+      <div class="lightbox-counter" id="lightboxCounter">
+        1 / 1
       </div>
 
-      <!-- Project information -->
-      <div class="project-info">
-
-        <small>01 / SYSTEM DESIGN</small>
-
-        <h2>T-shirt Design</h2>
-
-        <p>
-          Creating creative and attractive T-shirt designs for commercial distribution among university students.
-        </p>
-
-        <span class="project-type">
-          CANVA · ADOBE PHOTOSHOP
-        </span>
-
-        <p class="gallery-hint">
-          CLICK IMAGE TO VIEW FULL SIZE
-        </p>
-
-        <div class="gallery-controls">
-
-          <button
-            class="gallery-prev"
-            type="button"
-            data-gallery-control="tshirt"
-            data-direction="-1"
-          >
-            ← PREVIOUS
-          </button>
-
-          <span class="gallery-counter" id="counter-tshirt">
-            1 / 2
-          </span>
-
-          <button
-            class="gallery-next"
-            type="button"
-            data-gallery-control="tshirt"
-            data-direction="1"
-          >
-            NEXT →
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <!-- =================================
-         PROJECT 2: 3D MODELLING
-         4 IMAGES
-    ================================== -->
-
-    <article class="project-card project-blue">
-
-      <div class="project-gallery">
-
-        <button
-          class="gallery-item"
-          type="button"
-          data-gallery="models"
-          aria-label="View 3D model in full size"
-        >
-
-          <img
-            src="assets/portfolio/blender-model.png"
-            alt="First Blender 3D model"
-            loading="lazy"
-          >
-
-        </button>
-
-      </div>
-
-      <div class="project-info">
-
-        <small>02 / 3D MODELLING</small>
-
-        <h2>3D Model Design</h2>
-
-        <p>
-          Exploring simplified geometry, modelling techniques, lighting and composition through Blender for multimedia and game-related projects.
-        </p>
-
-        <span class="project-type">
-          BLENDER
-        </span>
-
-        <p class="gallery-hint">
-          CLICK IMAGE TO VIEW FULL SIZE
-        </p>
-
-        <div class="gallery-controls">
-
-          <button
-            class="gallery-prev"
-            type="button"
-            data-gallery-control="models"
-            data-direction="-1"
-          >
-            ← PREVIOUS
-          </button>
-
-          <span class="gallery-counter" id="counter-models">
-            1 / 4
-          </span>
-
-          <button
-            class="gallery-next"
-            type="button"
-            data-gallery-control="models"
-            data-direction="1"
-          >
-            NEXT →
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-    <!-- =================================
-         PROJECT 3: POSTER DESIGN
-         3 IMAGES
-    ================================== -->
-
-    <article class="project-card project-green">
-
-      <div class="project-gallery">
-
-        <button
-          class="gallery-item"
-          type="button"
-          data-gallery="posters"
-          aria-label="View poster in full size"
-        >
-
-          <img
-            src="assets/portfolio/poster-design.jpg"
-            alt="First poster design"
-            loading="lazy"
-          >
-
-        </button>
-
-      </div>
-
-      <div class="project-info">
-
-        <small>03 / GRAPHIC DESIGN</small>
-
-        <h2>Poster Design</h2>
-
-        <p>
-          Combining multimedia knowledge and creative skills to develop engaging and visually appealing poster designs.
-        </p>
-
-        <span class="project-type">
-          CANVA
-        </span>
-
-        <p class="gallery-hint">
-          CLICK IMAGE TO VIEW FULL SIZE
-        </p>
-
-        <div class="gallery-controls">
-
-          <button
-            class="gallery-prev"
-            type="button"
-            data-gallery-control="posters"
-            data-direction="-1"
-          >
-            ← PREVIOUS
-          </button>
-
-          <span class="gallery-counter" id="counter-posters">
-            1 / 3
-          </span>
-
-          <button
-            class="gallery-next"
-            type="button"
-            data-gallery-control="posters"
-            data-direction="1"
-          >
-            NEXT →
-          </button>
-
-        </div>
-
-      </div>
-
-    </article>
-
-
-  </section>
-
-
-  <!-- =====================================
-       PORTFOLIO NOTE
-  ====================================== -->
-
-  <p class="portfolio-note">
-    SELECTED WORKS SHOWCASE MY CREATIVE AND TECHNICAL EXPERIENCE IN MULTIMEDIA DESIGN AND DEVELOPMENT.
-  </p>
-
-</main>
-
-
-<!-- =====================================
-     IMAGE LIGHTBOX
-====================================== -->
-
-<div
-  class="lightbox"
-  id="lightbox"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Full-size project image viewer"
-  aria-hidden="true"
->
-
-  <div class="lightbox-content">
-
-    <!-- Close button -->
-    <button
-      class="lightbox-close"
-      id="lightboxClose"
-      type="button"
-      aria-label="Close image viewer"
-    >
-      &times;
-    </button>
-
-    <!-- Previous image -->
-    <button
-      class="lightbox-prev"
-      id="lightboxPrev"
-      type="button"
-      aria-label="Previous image"
-    >
-      &#10094;
-    </button>
-
-    <!-- Full-size image -->
-    <img
-      class="lightbox-image"
-      id="lightboxImage"
-      src=""
-      alt="Full-size project image"
-    >
-
-    <!-- Next image -->
-    <button
-      class="lightbox-next"
-      id="lightboxNext"
-      type="button"
-      aria-label="Next image"
-    >
-      &#10095;
-    </button>
-
-    <!-- Image counter -->
-    <div class="lightbox-counter" id="lightboxCounter">
-      1 / 1
     </div>
 
   </div>
 
-</div>
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer>
+
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
+
+    <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
+
+    <a href="comments.html">Give Feedback ↗</a>
+
+  </footer>
 
 
-<!-- =====================================
-     FOOTER
-====================================== -->
+  <!-- =====================================
+       GALLERY AND LIGHTBOX JAVASCRIPT
+  ====================================== -->
 
-<footer>
+  <script>
 
-  <a class="wordmark" href="index.html">
-    Brenden's work<span>®</span>
-  </a>
+    // =====================================
+    // IMAGE DATA FOR EACH PROJECT
+    // =====================================
 
-  <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
+    const galleries = {
 
-  <a href="comments.html">Give Feedback ↗</a>
+      // Two T-shirt designs
+      tshirt: [
+        "assets/portfolio/tshirt-design.jpg",
+        "assets/portfolio/tshirt-design-2.jpg"
+      ],
 
-</footer>
+      // Four Blender 3D models
+      models: [
+        "assets/portfolio/blender-model.png",
+        "assets/portfolio/blender-model-2.png",
+        "assets/portfolio/blender-model-3.png",
+        "assets/portfolio/blender-model-4.png"
+      ],
 
+      // Three poster designs
+      posters: [
+        "assets/portfolio/poster-design.jpg",
+        "assets/portfolio/poster-design-2.jpg",
+        "assets/portfolio/poster-design-3.jpg"
+      ]
 
-<!-- =====================================
-     GALLERY AND LIGHTBOX JAVASCRIPT
-====================================== -->
-
-<script>
-
-  // =====================================
-  // IMAGE DATA FOR EACH PROJECT
-  // =====================================
-
-  const galleries = {
-
-    // Two T-shirt designs
-    tshirt: [
-      "assets/portfolio/tshirt-design.jpg",
-      "assets/portfolio/tshirt-design-2.jpg"
-    ],
-
-    // Four 3D models
-    models: [
-      "assets/portfolio/blender-model.png",
-      "assets/portfolio/blender-model-2.png",
-      "assets/portfolio/blender-model-3.png",
-      "assets/portfolio/blender-model-4.png"
-    ],
-
-    // Three posters
-    posters: [
-      "assets/portfolio/poster-design.jpg",
-      "assets/portfolio/poster-design-2.jpg",
-      "assets/portfolio/poster-design-3.jpg"
-    ]
-
-  };
+    };
 
 
-  // Current image position for each gallery
-  const galleryPositions = {
-    tshirt: 0,
-    models: 0,
-    posters: 0
-  };
+    // Current image position for each gallery
+    const galleryPositions = {
+      tshirt: 0,
+      models: 0,
+      posters: 0
+    };
 
 
-  // Get gallery image elements
-  const galleryImages = {};
+    // Get gallery image elements
+    const galleryImages = {};
 
-  Object.keys(galleries).forEach(function(name) {
+    Object.keys(galleries).forEach(function(name) {
 
-    galleryImages[name] = document.querySelector(
-      '[data-gallery="' + name + '"] img'
-    );
+      galleryImages[name] = document.querySelector(
+        '[data-gallery="' + name + '"] img'
+      );
 
-  });
-
-
-  // =====================================
-  // UPDATE PROJECT IMAGE
-  // =====================================
-
-  function updateGallery(name) {
-
-    const images = galleries[name];
-    const position = galleryPositions[name];
-
-    // Change displayed image
-    galleryImages[name].src = images[position];
-
-    // Update image counter
-    const counter = document.getElementById("counter-" + name);
-
-    counter.textContent =
-      (position + 1) + " / " + images.length;
-
-    // Get previous button
-    const previousButton = document.querySelector(
-      '[data-gallery-control="' + name + '"][data-direction="-1"]'
-    );
-
-    // Get next button
-    const nextButton = document.querySelector(
-      '[data-gallery-control="' + name + '"][data-direction="1"]'
-    );
-
-    // Disable previous button on first image
-    previousButton.disabled = position === 0;
-
-    // Disable next button on last image
-    nextButton.disabled = position === images.length - 1;
-
-  }
+    });
 
 
-  // =====================================
-  // PREVIOUS AND NEXT GALLERY BUTTONS
-  // =====================================
+    // =====================================
+    // UPDATE PROJECT IMAGE
+    // =====================================
 
-  document.querySelectorAll("[data-gallery-control]").forEach(function(button) {
+    function updateGallery(name) {
 
-    button.addEventListener("click", function() {
+      const images = galleries[name];
+      const position = galleryPositions[name];
 
-      const name = button.dataset.galleryControl;
-      const direction = Number(button.dataset.direction);
+      // Change displayed image
+      galleryImages[name].src = images[position];
 
-      const newPosition = galleryPositions[name] + direction;
+      // Update image counter
+      const counter = document.getElementById("counter-" + name);
 
-      // Only change image when inside gallery limits
-      if (newPosition >= 0 && newPosition < galleries[name].length) {
+      counter.textContent =
+        (position + 1) + " / " + images.length;
 
-        galleryPositions[name] = newPosition;
+      // Get previous button
+      const previousButton = document.querySelector(
+        '[data-gallery-control="' + name + '"][data-direction="-1"]'
+      );
 
-        updateGallery(name);
+      // Get next button
+      const nextButton = document.querySelector(
+        '[data-gallery-control="' + name + '"][data-direction="1"]'
+      );
 
+      // Disable previous button on first image
+      previousButton.disabled = position === 0;
+
+      // Disable next button on last image
+      nextButton.disabled = position === images.length - 1;
+
+    }
+
+
+    // =====================================
+    // PREVIOUS AND NEXT GALLERY BUTTONS
+    // =====================================
+
+    document.querySelectorAll("[data-gallery-control]").forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const name = button.dataset.galleryControl;
+        const direction = Number(button.dataset.direction);
+
+        const newPosition = galleryPositions[name] + direction;
+
+        // Only change image when inside gallery limits
+        if (newPosition >= 0 && newPosition < galleries[name].length) {
+
+          galleryPositions[name] = newPosition;
+
+          updateGallery(name);
+
+        }
+
+      });
+
+    });
+
+
+    // Set initial image and button states
+    Object.keys(galleries).forEach(function(name) {
+
+      updateGallery(name);
+
+    });
+
+
+    // =====================================
+    // LIGHTBOX ELEMENTS
+    // =====================================
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    const lightboxClose = document.getElementById("lightboxClose");
+    const lightboxPrev = document.getElementById("lightboxPrev");
+    const lightboxNext = document.getElementById("lightboxNext");
+    const lightboxCounter = document.getElementById("lightboxCounter");
+
+    let activeGallery = "";
+    let previousFocus = null;
+
+
+    // =====================================
+    // OPEN LIGHTBOX
+    // =====================================
+
+    function openLightbox(name) {
+
+      activeGallery = name;
+
+      previousFocus = document.activeElement;
+
+      showLightboxImage();
+
+      lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+
+      lightboxClose.focus();
+
+    }
+
+
+    // =====================================
+    // DISPLAY LIGHTBOX IMAGE
+    // =====================================
+
+    function showLightboxImage() {
+
+      const images = galleries[activeGallery];
+      const position = galleryPositions[activeGallery];
+
+      lightboxImage.src = images[position];
+
+      lightboxImage.alt =
+        "Project image " + (position + 1);
+
+      lightboxCounter.textContent =
+        (position + 1) + " / " + images.length;
+
+    }
+
+
+    // =====================================
+    // CLOSE LIGHTBOX
+    // =====================================
+
+    function closeLightbox() {
+
+      lightbox.classList.remove("active");
+      lightbox.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = "";
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+
+    }
+
+
+    // =====================================
+    // LIGHTBOX NEXT IMAGE
+    // =====================================
+
+    function nextLightboxImage() {
+
+      const images = galleries[activeGallery];
+
+      galleryPositions[activeGallery]++;
+
+      // Return to first image after last image
+      if (galleryPositions[activeGallery] >= images.length) {
+        galleryPositions[activeGallery] = 0;
+      }
+
+      updateGallery(activeGallery);
+      showLightboxImage();
+
+    }
+
+
+    // =====================================
+    // LIGHTBOX PREVIOUS IMAGE
+    // =====================================
+
+    function previousLightboxImage() {
+
+      const images = galleries[activeGallery];
+
+      galleryPositions[activeGallery]--;
+
+      // Return to last image when moving backwards
+      if (galleryPositions[activeGallery] < 0) {
+        galleryPositions[activeGallery] = images.length - 1;
+      }
+
+      updateGallery(activeGallery);
+      showLightboxImage();
+
+    }
+
+
+    // =====================================
+    // CLICK IMAGE TO OPEN LIGHTBOX
+    // =====================================
+
+    document.querySelectorAll("[data-gallery]").forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        openLightbox(button.dataset.gallery);
+
+      });
+
+    });
+
+
+    // Lightbox button events
+    lightboxClose.addEventListener("click", closeLightbox);
+
+    lightboxNext.addEventListener("click", nextLightboxImage);
+
+    lightboxPrev.addEventListener("click", previousLightboxImage);
+
+
+    // Close when clicking outside the image
+    lightbox.addEventListener("click", function(event) {
+
+      if (event.target === lightbox) {
+        closeLightbox();
       }
 
     });
 
-  });
 
+    // =====================================
+    // KEYBOARD CONTROLS
+    // =====================================
 
-  // Set initial image and button states
-  Object.keys(galleries).forEach(function(name) {
+    document.addEventListener("keydown", function(event) {
 
-    updateGallery(name);
+      if (!lightbox.classList.contains("active")) {
+        return;
+      }
 
-  });
+      // Escape closes lightbox
+      if (event.key === "Escape") {
+        closeLightbox();
+      }
 
+      // Right arrow moves forward
+      if (event.key === "ArrowRight") {
+        nextLightboxImage();
+      }
 
-  // =====================================
-  // LIGHTBOX ELEMENTS
-  // =====================================
-
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImage = document.getElementById("lightboxImage");
-
-  const lightboxClose = document.getElementById("lightboxClose");
-  const lightboxPrev = document.getElementById("lightboxPrev");
-  const lightboxNext = document.getElementById("lightboxNext");
-  const lightboxCounter = document.getElementById("lightboxCounter");
-
-  let activeGallery = "";
-  let previousFocus = null;
-
-
-  // =====================================
-  // OPEN LIGHTBOX
-  // =====================================
-
-  function openLightbox(name) {
-
-    activeGallery = name;
-
-    previousFocus = document.activeElement;
-
-    showLightboxImage();
-
-    lightbox.classList.add("active");
-    lightbox.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-
-    lightboxClose.focus();
-
-  }
-
-
-  // =====================================
-  // DISPLAY LIGHTBOX IMAGE
-  // =====================================
-
-  function showLightboxImage() {
-
-    const images = galleries[activeGallery];
-    const position = galleryPositions[activeGallery];
-
-    lightboxImage.src = images[position];
-
-    lightboxImage.alt =
-      "Project image " + (position + 1);
-
-    lightboxCounter.textContent =
-      (position + 1) + " / " + images.length;
-
-  }
-
-
-  // =====================================
-  // CLOSE LIGHTBOX
-  // =====================================
-
-  function closeLightbox() {
-
-    lightbox.classList.remove("active");
-    lightbox.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-
-    if (previousFocus) {
-      previousFocus.focus();
-    }
-
-  }
-
-
-  // =====================================
-  // LIGHTBOX NEXT IMAGE
-  // =====================================
-
-  function nextLightboxImage() {
-
-    const images = galleries[activeGallery];
-
-    galleryPositions[activeGallery]++;
-
-    // Return to first image after last image
-    if (galleryPositions[activeGallery] >= images.length) {
-      galleryPositions[activeGallery] = 0;
-    }
-
-    updateGallery(activeGallery);
-    showLightboxImage();
-
-  }
-
-
-  // =====================================
-  // LIGHTBOX PREVIOUS IMAGE
-  // =====================================
-
-  function previousLightboxImage() {
-
-    const images = galleries[activeGallery];
-
-    galleryPositions[activeGallery]--;
-
-    // Return to last image when moving backwards
-    if (galleryPositions[activeGallery] < 0) {
-      galleryPositions[activeGallery] = images.length - 1;
-    }
-
-    updateGallery(activeGallery);
-    showLightboxImage();
-
-  }
-
-
-  // =====================================
-  // CLICK IMAGE TO OPEN LIGHTBOX
-  // =====================================
-
-  document.querySelectorAll("[data-gallery]").forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-      openLightbox(button.dataset.gallery);
+      // Left arrow moves backward
+      if (event.key === "ArrowLeft") {
+        previousLightboxImage();
+      }
 
     });
 
-  });
-
-
-  // Lightbox button events
-  lightboxClose.addEventListener("click", closeLightbox);
-
-  lightboxNext.addEventListener("click", nextLightboxImage);
-
-  lightboxPrev.addEventListener("click", previousLightboxImage);
-
-
-  // Close when clicking outside the image
-  lightbox.addEventListener("click", function(event) {
-
-    if (event.target === lightbox) {
-      closeLightbox();
-    }
-
-  });
-
-
-  // =====================================
-  // KEYBOARD CONTROLS
-  // =====================================
-
-  document.addEventListener("keydown", function(event) {
-
-    if (!lightbox.classList.contains("active")) {
-      return;
-    }
-
-    // Escape closes lightbox
-    if (event.key === "Escape") {
-      closeLightbox();
-    }
-
-    // Right arrow moves forward
-    if (event.key === "ArrowRight") {
-      nextLightboxImage();
-    }
-
-    // Left arrow moves backward
-    if (event.key === "ArrowLeft") {
-      previousLightboxImage();
-    }
-
-  });
-
-</script>
-
+  </script>
 
 </body>
 </html>
