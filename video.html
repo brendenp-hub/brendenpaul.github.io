@@ -3,138 +3,315 @@
 <html lang="en">
 
 <head>
-
-  <!-- Basic webpage settings -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Video — Brenden Paul</title>
+  <title>Blender Works — Brenden Paul</title>
 
-  <!-- Connect CSS and JavaScript -->
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/main.js"></script>
+
+  <style>
+    /* =====================================
+       BLENDER VIDEO SHOWCASE
+    ====================================== */
+
+    .blender-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 35px 24px;
+    }
+
+    /* Individual video card */
+    .blender-video-card {
+      min-width: 0;
+      background: var(--ink);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    /* Video player */
+    .blender-video-card video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #000;
+    }
+
+    /* Video information */
+    .blender-video-info {
+      padding: 22px;
+    }
+
+    .blender-video-info small {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      opacity: .75;
+    }
+
+    .blender-video-info h2 {
+      font-size: 25px;
+      letter-spacing: -1.5px;
+      margin: 10px 0;
+    }
+
+    .blender-video-info p {
+      font-size: 12px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* Showcase heading */
+    .showcase-heading {
+      margin-bottom: 35px;
+    }
+
+    .showcase-heading h2 {
+      font-size: clamp(35px, 5vw, 60px);
+      letter-spacing: -3px;
+      margin: 0 0 12px;
+    }
+
+    .showcase-heading p {
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 550px;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 760px) {
+      .blender-showcase {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .blender-video-info h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
 
 </head>
 
 <body>
 
-<!-- HEADER -->
-<header class="site-header">
+  <!-- HEADER -->
+  <header class="site-header">
 
-  <a class="wordmark" href="index.html">BP<span>®</span></a>
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
 
-  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
 
-  <!-- Website navigation -->
-  <nav class="nav">
-    <a href="index.html">Home</a>
-    <a href="biodata.html">Biodata</a>
-    <a href="portfolio.html">Portfolio</a>
-    <a class="active" href="video.html">Video</a>
-    <a href="comments.html">Comments</a>
-  </nav>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a class="active" href="video.html">Video</a>
+      <a href="comments.html">Comments</a>
+    </nav>
 
-</header>
-
-
-<main class="inner-page">
-
-  <!-- PAGE HEADING -->
-  <div class="page-heading">
-
-    <p class="eyebrow">04 / MOVING IMAGE</p>
-
-    <h1>
-      PRESS<br>
-      <span>PLAY.</span>
-    </h1>
-
-    <p class="heading-aside">
-      A short introduction<br>
-      in moving pictures.
-    </p>
-
-  </div>
+  </header>
 
 
-  <!-- =====================================
-       VIDEO PLAYER
-  ====================================== -->
+  <!-- MAIN CONTENT -->
+  <main class="inner-page">
 
-  <section class="video-section">
+    <!-- PAGE HEADING -->
+    <div class="page-heading">
 
-    <div class="video-frame">
+      <p class="eyebrow">04 / BLENDER SHOWCASE</p>
 
-      <!--
-        controls = displays play, pause and volume buttons
-        poster = image displayed before the video plays
-        source = location of your MP4 video
-      -->
+      <h1>
+        MY 3D<br>
+        <span>WORKS.</span>
+      </h1>
 
-      <video controls poster="assets/video-poster.svg">
-
-        <!-- EDIT HERE: Change the video filename if needed -->
-        <source src="videos/portfolio-video.mp4" type="video/mp4">
-
-        <!-- Message for browsers that do not support video -->
-        Your browser does not support HTML video.
-
-      </video>
-
-      <!-- Decorative label on top of video -->
-      <div class="video-overlay-label">
-        BP / VISUAL DIARY
-      </div>
-
-    </div>
-
-
-    <!-- VIDEO INFORMATION -->
-    <div class="video-caption">
-
-      <div>
-
-        <p class="eyebrow">FEATURED VIDEO</p>
-
-        <!-- EDIT HERE: Video title -->
-        <h2>My Creative Journey</h2>
-
-      </div>
-
-      <!-- EDIT HERE: Video description -->
-      <p>
-        Add a short self-introduction or a video showcasing your multimedia projects. Replace <strong>videos/portfolio-video.mp4</strong> with your own MP4 video file.
+      <p class="heading-aside">
+        A collection of my<br>
+        Blender experiments.
       </p>
 
     </div>
 
-  </section>
+
+    <!-- VIDEO SHOWCASE INTRODUCTION -->
+    <section class="showcase-heading">
+
+      <p class="eyebrow">SELECTED PROJECTS / 01–05</p>
+
+      <h2>Blender Projects.</h2>
+
+      <p>
+        A collection of my previous 3D modelling, animation
+        and rendering experiments created using Blender.
+      </p>
+
+    </section>
 
 
-  <!-- VIDEO GUIDELINES -->
-  <section class="video-tip">
+    <!-- =====================================
+         FIVE BLENDER VIDEO PROJECTS
+    ====================================== -->
 
-    <span>VIDEO CHECKLIST ↗</span>
-
-    <p>
-      Introduce yourself · Mention your course · Show one or two projects · Explain your creative interests · Keep the video clear and concise.
-    </p>
-
-  </section>
-
-</main>
+    <section class="blender-showcase">
 
 
-<!-- FOOTER -->
-<footer>
+      <!-- VIDEO 1 -->
+      <article class="blender-video-card">
 
-  <a class="wordmark" href="index.html">BP<span>®</span></a>
+        <video controls preload="metadata">
+          <source src="assets/video/blender-work-1.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
 
-  <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
+        <div class="blender-video-info">
 
-  <a href="comments.html">GET IN TOUCH ↗</a>
+          <small>01 / BLENDER PROJECT</small>
 
-</footer>
+          <h2>Logo</h2>
+
+          <p>
+            A showcase of my Blender work, demonstrating
+            3D modelling, materials and rendering.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- VIDEO 2 -->
+      <article class="blender-video-card">
+
+        <video controls preload="metadata">
+          <source src="assets/video/blender-work-2.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+
+        <div class="blender-video-info">
+
+          <small>02 / BLENDER PROJECT</small>
+
+          <h2>Transparent object</h2>
+
+          <p>
+            An exploration of 3D modelling, object details
+            and scene composition.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- VIDEO 3 -->
+      <article class="blender-video-card">
+
+        <video controls preload="metadata">
+          <source src="assets/video/blender-work-3.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+
+        <div class="blender-video-info">
+
+          <small>03 / BLENDER PROJECT</small>
+
+          <h2>Dynamic Camera Movement</h2>
+
+          <p>
+            Exploring Blender techniques through modelling,
+            lighting and visual presentation.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- VIDEO 4 -->
+      <article class="blender-video-card">
+
+        <video controls preload="metadata">
+          <source src="assets/video/blender-work-4.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+
+        <div class="blender-video-info">
+
+          <small>04 / BLENDER PROJECT</small>
+
+          <h2>Basic Camera Movement</h2>
+
+          <p>
+            A creative experiment focusing on 3D assets,
+            materials and rendering.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <!-- VIDEO 5 -->
+      <article class="blender-video-card">
+
+        <video controls preload="metadata">
+          <source src="assets/video/blender-work-5.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+
+        <div class="blender-video-info">
+
+          <small>05 / BLENDER PROJECT</small>
+
+          <h2>Running Animation</h2>
+
+          <p>
+            Another selection from my previous Blender
+            projects and creative experiments.
+          </p>
+
+        </div>
+
+      </article>
+
+
+    </section>
+
+
+    <!-- VIDEO NOTE -->
+    <section class="video-tip">
+
+      <span>CREATIVE PROCESS ↗</span>
+
+      <p>
+        These projects represent my experience and ongoing
+        exploration in 3D modelling, animation and computer graphics.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a class="wordmark" href="index.html">
+      Brenden's work<span>®</span>
+    </a>
+
+    <p>© 2026 BRENDEN PAUL · PERSONAL PORTFOLIO</p>
+
+    <a href="comments.html">Give Feedback ↗</a>
+
+  </footer>
 
 </body>
 </html>
